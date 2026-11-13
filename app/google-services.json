@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "637265016053",
+    "project_id": "lostfoundunimal",
+    "storage_bucket": "lostfoundunimal.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:637265016053:android:bbcf026331bdd33a4381bc",
+        "android_client_info": {
+          "package_name": "com.example.lostfoundunimal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDGJr8H8ZKDLyvql0FwtPPQeSDwgsI6t3s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
