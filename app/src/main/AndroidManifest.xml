@@ -3,6 +3,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <application
         android:allowBackup="true"
@@ -25,6 +27,8 @@
         </activity>
         <activity android:name=".ui.auth.RegisterActivity" android:exported="false" />
         <activity android:name=".ui.main.MainActivity" android:exported="false" />
+        <activity android:name=".ui.detail.DetailActivity" android:exported="false" />
+        <activity android:name=".ui.form.FormActivity" android:exported="false" />
     </application>
 
 </manifest>
