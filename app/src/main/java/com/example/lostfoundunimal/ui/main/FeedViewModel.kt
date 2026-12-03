@@ -18,7 +18,7 @@ sealed class FeedState {
     data class Data(val items: List<Item>) : FeedState()
 }
 
-// Dipakai bersama oleh HomeFragment dan HistoryFragment (activityViewModels).
+// Dipakai bersama oleh Beranda dan Profil (activityViewModels).
 class FeedViewModel(
     private val repo: ItemRepository = ItemRepository()
 ) : ViewModel() {
@@ -83,8 +83,16 @@ class FeedViewModel(
         if (loaded) publish()
     }
 
+    // Tombol filter di kolom pencarian: kembalikan semua pencarian dan filter ke awal.
+    fun reset() {
+        query = ""
+        tipe = null
+        kategori = null
+        if (loaded) publish()
+    }
+
     private fun publish() {
-        // Laporan yang sudah selesai tidak ditampilkan di Beranda (tetap ada di Aktivitas).
+        // Laporan yang sudah dikembalikan tidak ditampilkan di Beranda (tetap ada di Profil).
         val visible = _all.value.orEmpty().filter { it.status != Status.SELESAI }
         if (visible.isEmpty()) {
             _state.value = FeedState.Empty
@@ -93,11 +101,11 @@ class FeedViewModel(
         val q = query.trim().lowercase()
         val filtered = visible.filter { item ->
             (tipe == null || item.tipe == tipe) &&
-                (kategori == null || item.kategori == kategori) &&
-                (q.isEmpty() ||
-                    item.nama.lowercase().contains(q) ||
-                    item.deskripsi.lowercase().contains(q) ||
-                    item.lokasi.lowercase().contains(q))
+                    (kategori == null || item.kategori == kategori) &&
+                    (q.isEmpty() ||
+                            item.nama.lowercase().contains(q) ||
+                            item.deskripsi.lowercase().contains(q) ||
+                            item.lokasi.lowercase().contains(q))
         }
         _state.value = if (filtered.isEmpty()) FeedState.NoResult else FeedState.Data(filtered)
     }

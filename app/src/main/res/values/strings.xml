@@ -1,43 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gabungan string Minggu 1 + 2 + 3. Ganti strings.xml lama dan HAPUS strings_week2.xml. -->
 <resources>
-    <string name="app_name">Lost&amp;FoundUnimal</string>
+    <string name="app_name">Ketemu Unimal</string>
+
+    <!-- Splash -->
+    <string name="splash_top_overline">UNIVERSITAS MALIKUSSALEH</string>
+    <string name="splash_top_campus">Lost &amp; Found Kampus</string>
+    <string name="splash_pill">LOST &amp; FOUND KAMPUS</string>
+    <string name="splash_title">KETEMU</string>
+    <string name="splash_subtitle">Laporkan barang hilang dan temuan di lingkungan kampus</string>
+    <string name="splash_question">Barangmu hilang? Atau menemukan barang orang lain?</string>
+    <string name="splash_status">Menyiapkan aplikasi…</string>
+    <string name="splash_hint">Hanya butuh beberapa detik</string>
+    <string name="btn_mulai">Mulai</string>
+    <string name="splash_unimal_name">Universitas Malikussaleh</string>
+    <string name="tagline_triple">LAPOR · CARI · KETEMU</string>
+    <string name="tagline_hero">Barang hilang? Ketemu di sini</string>
 
     <!-- Login -->
-    <string name="login">Login</string>
-    <string name="login_title">Selamat Datang!</string>
-    <string name="login_subtitle">Masuk untuk melanjutkan ke LostFoundUnimal.</string>
+    <string name="login_title">Masuk</string>
+    <string name="login_subtitle">Masuk untuk melapor dan mencari barang di kampus</string>
     <string name="btn_login">Masuk</string>
-    <string name="link_to_register">Belum punya akun? Daftar</string>
+    <string name="login_no_account">Belum punya akun?</string>
+    <string name="login_register_now">Daftar sekarang</string>
+    <string name="error_invalid_credentials">Email atau password belum sesuai. Coba periksa dan masuk lagi</string>
 
-    <!-- Register -->
-    <string name="register">Registrasi</string>
-    <string name="register_title">Buat Akun</string>
-    <string name="register_subtitle">Daftar untuk menggunakan LostFoundUnimal.</string>
+    <!-- Registrasi -->
+    <string name="register_overline">AKUN BARU</string>
+    <string name="register_title">Buat akun</string>
+    <string name="register_subtitle">Isi data dirimu untuk mulai memakai KETEMU</string>
+    <string name="section_account">DATA AKUN</string>
     <string name="btn_register">Daftar</string>
-    <string name="link_to_login">Sudah punya akun? Masuk</string>
+    <string name="register_consent">Dengan mendaftar, kamu setuju nomor WhatsApp-mu ditampilkan pada laporan yang kamu buat</string>
+    <string name="register_have_account">Sudah punya akun?</string>
+    <string name="register_login_now">Masuk</string>
 
-    <!-- Input hints -->
-    <string name="hint_nama">Nama lengkap</string>
-    <string name="hint_email">Email</string>
-    <string name="hint_no_hp">Nomor HP</string>
-    <string name="hint_password">Password</string>
-    <string name="hint_confirm_password">Konfirmasi password</string>
+    <!-- Label, hint, helper -->
+    <string name="label_nama">Nama lengkap</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="label_whatsapp">Nomor WhatsApp</string>
+    <string name="hint_nama_example">Contoh: Khaira Nuraini</string>
+    <string name="hint_email_example">nama@email.com</string>
+    <string name="hint_phone_example">081234567890</string>
+    <string name="hint_password_login">Masukkan password</string>
+    <string name="helper_phone">Dipakai pengguna lain untuk menghubungimu</string>
+    <string name="helper_password">Minimal 8 karakter, kombinasi huruf dan angka</string>
 
-    <!-- Main -->
-    <string name="logout">Logout</string>
+    <!-- Validasi & error -->
+    <string name="error_required">Kolom ini wajib diisi</string>
+    <string name="error_email_invalid">Format email tidak valid</string>
+    <string name="error_phone_invalid">Nomor HP tidak valid (contoh: 081234567890)</string>
+    <string name="error_password_rule">Minimal 8 karakter dengan huruf dan angka</string>
+    <string name="error_password_short">Kata sandi minimal 6 karakter</string>
+    <string name="error_password_mismatch">Konfirmasi kata sandi tidak sama</string>
+    <string name="error_network">Tidak ada koneksi internet. Periksa jaringan lalu coba lagi</string>
+    <string name="error_email_taken">Email ini sudah terdaftar. Silakan masuk</string>
+    <string name="error_weak_password">Kata sandi terlalu lemah. Gunakan huruf dan angka</string>
+    <string name="error_generic">Terjadi kesalahan. Silakan coba lagi</string>
+    <string name="error_kategori">Pilih salah satu kategori</string>
+    <string name="error_foto_required">Foto barang wajib ditambahkan</string>
+    <string name="error_camera_denied">Izin kamera ditolak. Kamu masih bisa memilih foto dari galeri</string>
+    <string name="error_image">Gagal memuat gambar. Coba foto lain</string>
+    <string name="error_no_app">Aplikasi untuk membuka tautan ini tidak ditemukan</string>
+    <string name="error_load">Gagal memuat laporan. Periksa koneksi internet lalu coba lagi</string>
+
+    <!-- Navigasi -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_form">Lapor</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Beranda -->
+    <string name="home_brand">KETEMU</string>
+    <string name="home_headline">Temukan barangmu</string>
+    <string name="home_subtitle">Hilang atau ketemu, semua ada di sini.</string>
+    <string name="home_latest">Laporan terbaru</string>
+    <string name="search_hint">Cari nama, ciri, atau lokasi</string>
+    <string name="filter_semua">Semua</string>
+    <string name="filter_hilang">Hilang</string>
+    <string name="filter_ditemukan">Ditemukan</string>
+    <string name="label_kategori">Kategori</string>
+    <string name="count_barang">%1$d barang</string>
+    <string name="count_laporan">%1$d laporan</string>
+    <string name="state_empty">Belum ada laporan. Jadilah yang pertama melapor!</string>
+    <string name="state_no_result">Barang tidak ditemukan. Coba kata kunci atau filter lain.</string>
+    <string name="state_error">Gagal memuat data. Periksa koneksi internet lalu coba lagi.</string>
+    <string name="btn_retry">Coba lagi</string>
+
+    <!-- Label kartu -->
+    <string name="tipe_hilang">Hilang</string>
+    <string name="tipe_ditemukan">Ditemukan</string>
+    <string name="status_aktif">Aktif</string>
+    <string name="status_diklaim">Diklaim</string>
+    <string name="status_returned">Sudah kembali</string>
+    <string name="row_overline">%1$s · %2$s</string>
+
+    <!-- Detail -->
+    <string name="detail_deleted">Laporan ini sudah dihapus.</string>
+    <string name="detail_meta">%1$s · #%2$s</string>
+    <string name="detail_pelapor">Pelapor</string>
+    <string name="detail_pelapor_you">Kamu (pelapor)</string>
+    <string name="detail_penyimpanan">Dititipkan di: %1$s</string>
+    <string name="detail_klaim_info">Barang ini sudah diklaim oleh pengguna lain.</string>
+    <string name="label_lokasi_hilang_plain">Lokasi terakhir terlihat</string>
+    <string name="label_lokasi_ditemukan_plain">Lokasi ditemukan</string>
+    <string name="btn_klaim_milik">Ini barang saya (klaim)</string>
+    <string name="btn_klaim_temukan">Saya menemukan barang ini</string>
+    <string name="btn_whatsapp">Hubungi via WhatsApp</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_selesai">Tandai sudah kembali</string>
+    <string name="btn_hapus">Hapus</string>
+    <string name="wa_message">Halo, saya menghubungi terkait barang \"%1$s\" di aplikasi KETEMU.</string>
+    <string name="action_success">Berhasil diperbarui.</string>
+
+    <!-- Dialog -->
+    <string name="dialog_confirm">Ya, lanjutkan</string>
+    <string name="dialog_cancel">Batal</string>
+    <string name="dialog_klaim_milik_title">Klaim barang ini?</string>
+    <string name="dialog_klaim_temukan_title">Kamu menemukan barang ini?</string>
+    <string name="dialog_klaim_message">Status akan berubah menjadi Diklaim dan pelapor bisa dihubungi. Pastikan informasinya benar.</string>
+    <string name="dialog_selesai_title">Tandai sudah kembali?</string>
+    <string name="dialog_selesai_message">Barang sudah kembali ke pemiliknya dan laporan ditutup.</string>
+    <string name="dialog_hapus_title">Hapus laporan?</string>
+    <string name="dialog_hapus_message">Laporan yang dihapus tidak bisa dikembalikan.</string>
+    <string name="dialog_hapus_confirm">Hapus</string>
+
+    <!-- Form lapor -->
+    <string name="form_title_new">Buat laporan</string>
+    <string name="form_title_edit">Edit laporan</string>
+    <string name="form_subtitle_new">Isi detail barang selengkap mungkin.</string>
+    <string name="form_subtitle_edit">Perbarui detail laporanmu.</string>
+    <string name="btn_terbitkan">Terbitkan laporan</string>
+    <string name="btn_simpan_edit">Simpan perubahan</string>
+    <string name="form_saved_new">Laporan berhasil diterbitkan</string>
+    <string name="form_saved_edit">Perubahan disimpan</string>
+    <string name="label_jenis">Jenis laporan</string>
+    <string name="label_foto">Foto barang</string>
+    <string name="label_nama_barang">Nama barang</string>
+    <string name="label_deskripsi">Deskripsi</string>
+    <string name="label_kontak">Kontak (WhatsApp)</string>
+    <string name="label_penyimpanan">Barang dititipkan di (opsional)</string>
+    <string name="label_lokasi_hilang">Lokasi terakhir terlihat</string>
+    <string name="label_lokasi_ditemukan">Lokasi ditemukan</string>
+    <string name="label_tanggal_hilang">Tanggal &amp; waktu hilang</string>
+    <string name="label_tanggal_ditemukan">Tanggal &amp; waktu ditemukan</string>
+    <string name="hint_nama_barang">Contoh: Dompet cokelat</string>
+    <string name="hint_kategori">Pilih kategori</string>
+    <string name="hint_lokasi">Contoh: Perpustakaan lantai 2</string>
+    <string name="hint_tanggal">Tanggal</string>
+    <string name="hint_waktu">Jam</string>
+    <string name="hint_deskripsi">Ciri-ciri: warna, merek, isi, tanda khusus</string>
+    <string name="hint_kontak">081234567890</string>
+    <string name="hint_penyimpanan">Contoh: Ruang prodi Teknik Informatika</string>
+    <string name="helper_kontak">Terisi otomatis dari profilmu, boleh diubah.</string>
+    <string name="helper_penyimpanan">Isi jika barang temuan kamu titipkan ke tempat lain.</string>
+    <string name="btn_kamera">Kamera</string>
+    <string name="btn_galeri">Galeri</string>
+    <string name="foto_hint_empty">Ambil foto atau pilih dari galeri.</string>
+    <string name="foto_hint_selected">Foto siap. Ketuk Kamera atau Galeri untuk mengganti.</string>
+    <string name="picker_tanggal_title">Pilih tanggal</string>
+    <string name="picker_waktu_title">Pilih jam</string>
+
+    <!-- Profil -->
+    <string name="profile_mine">Laporan saya</string>
+    <string name="profile_mine_empty">Kamu belum membuat laporan.</string>
+    <string name="profile_claimed">Klaim saya</string>
+    <string name="stat_zero">0</string>
+    <string name="stat_reports">Laporan</string>
+    <string name="stat_active">Aktif</string>
+    <string name="stat_returned">Kembali</string>
+    <string name="member_since">Bergabung %1$s</string>
     <string name="btn_logout">Keluar</string>
-    <string name="main_welcome">Selamat datang, %1$s</string>
 
-    <!-- Validation -->
-    <string name="error_required">Bagian ini wajib diisi.</string>
-    <string name="error_email_invalid">Format email tidak valid.</string>
-    <string name="error_phone_invalid">Format nomor HP tidak valid.</string>
-    <string name="error_password_short">Password minimal 6 karakter.</string>
-    <string name="error_password_mismatch">Konfirmasi password tidak cocok.</string>
-
-    <!-- Authentication errors -->
-    <string name="error_network">Tidak dapat terhubung ke internet. Periksa koneksi Anda.</string>
-    <string name="error_invalid_credentials">Email atau password salah.</string>
-    <string name="error_email_taken">Email sudah terdaftar.</string>
-    <string name="error_weak_password">Password terlalu lemah. Gunakan password yang lebih kuat.</string>
-    <string name="error_generic">Terjadi kesalahan. Silakan coba kembali.</string>
+    <!-- Deskripsi konten (aksesibilitas) -->
+    <string name="cd_back">Kembali</string>
+    <string name="cd_reset_filter">Atur ulang filter</string>
+    <string name="cd_foto_barang">Foto barang</string>
+    <string name="cd_foto_preview">Pratinjau foto barang</string>
+    <string name="cd_logo_ketemu">Logo KETEMU</string>
+    <string name="cd_logo_unimal">Logo Universitas Malikussaleh</string>
+    <string name="cd_campus_photo">Foto kampus</string>
 </resources>

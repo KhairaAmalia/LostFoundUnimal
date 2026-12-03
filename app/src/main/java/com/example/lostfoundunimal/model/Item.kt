@@ -11,11 +11,12 @@ object Tipe {
 object Status {
     const val AKTIF = "aktif"
     const val DIKLAIM = "diklaim"
-    const val SELESAI = "selesai"
+    const val SELESAI = "selesai"   // "Sudah dikembalikan" di antarmuka
 }
 
 object Kategori {
-    val semua = listOf("Dompet", "HP", "Kunci", "Tas", "Dokumen", "Lainnya")
+    // Mengikuti desain Figma (Elektronik, Aksesori, ...). Data lama dengan kategori lain tetap tampil di "Semua".
+    val semua = listOf("Elektronik", "Aksesori", "Dokumen", "Kunci", "Pakaian", "Lainnya")
 }
 
 // Entitas utama (Laporan Barang). Semua field punya default supaya Firestore bisa membuat objeknya.
@@ -25,7 +26,7 @@ data class Item(
     val deskripsi: String = "",
     val kategori: String = "",
     val lokasi: String = "",
-    val tanggal: Timestamp = Timestamp.now(),
+    val tanggal: Timestamp = Timestamp.now(),   // sekarang termasuk jam (Tanggal + Waktu di form)
     val tipe: String = Tipe.HILANG,
     val status: String = Status.AKTIF,
     // Foto disimpan sebagai teks Base64 (JPEG kecil) langsung di dokumen, supaya tidak perlu Firebase Storage.

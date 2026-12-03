@@ -1,13 +1,18 @@
 package com.example.lostfoundunimal.ui.auth
+
 import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
+import android.view.inputmethod.EditorInfo
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import com.example.lostfoundunimal.R
 import com.example.lostfoundunimal.databinding.ActivityLoginBinding
 import com.example.lostfoundunimal.ui.main.MainActivity
-import com.google.android.material.snackbar.Snackbar
+import com.example.lostfoundunimal.ui.util.applyInsetsMargin
+import com.example.lostfoundunimal.ui.util.applyInsetsPadding
+import com.example.lostfoundunimal.ui.util.setupEdgeToEdge
 import com.google.firebase.auth.FirebaseAuth
 
 class LoginActivity : AppCompatActivity() {
@@ -17,8 +22,9 @@ class LoginActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setupEdgeToEdge(darkHeader = true)
 
-        // Sesi tersimpan: kalau sudah login, langsung ke halaman utama.
+        // Sesi tersimpan: kalau sudah login, langsung ke Beranda.
         if (FirebaseAuth.getInstance().currentUser != null) {
             goToMain()
             return
@@ -26,8 +32,18 @@ class LoginActivity : AppCompatActivity() {
 
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.logoCard.applyInsetsMargin(top = true)
+        binding.card.applyInsetsPadding(bottom = true)
 
         binding.btnLogin.setOnClickListener { attemptLogin() }
+        binding.etPassword.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                attemptLogin()
+                true
+            } else {
+                false
+            }
+        }
         binding.tvRegister.setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
         }
@@ -41,6 +57,7 @@ class LoginActivity : AppCompatActivity() {
 
         binding.tilEmail.error = null
         binding.tilPassword.error = null
+        binding.bannerError.isVisible = false
 
         var valid = true
         if (email.isEmpty()) {
@@ -56,7 +73,7 @@ class LoginActivity : AppCompatActivity() {
 
     private fun render(state: UiState) {
         val loading = state is UiState.Loading
-        binding.progress.visibility = if (loading) android.view.View.VISIBLE else android.view.View.GONE
+        binding.progress.isVisible = loading
         binding.btnLogin.isEnabled = !loading
 
         when (state) {
@@ -65,7 +82,8 @@ class LoginActivity : AppCompatActivity() {
                 goToMain()
             }
             is UiState.Error -> {
-                Snackbar.make(binding.root, state.messageRes, Snackbar.LENGTH_LONG).show()
+                binding.tvBannerText.setText(state.messageRes)
+                binding.bannerError.isVisible = true
                 vm.consume()
             }
             else -> Unit

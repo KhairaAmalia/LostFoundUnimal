@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palet utama -->
+    <color name="ketemu_navy">#283A6E</color>
+    <color name="ketemu_navy_dark">#1B2850</color>
+    <color name="ketemu_yellow">#FBF1A9</color>
+    <color name="ketemu_crimson">#C82333</color>
+
+    <!-- Turunan -->
+    <color name="ketemu_navy_container">#E2E6F4</color>
+    <color name="ketemu_crimson_container">#FBE4E6</color>
+    <color name="ketemu_on_crimson_container">#7D1520</color>
+    <color name="ketemu_nav_inactive">#C9CFE3</color>
+
+    <!-- Netral kebiruan -->
+    <color name="ketemu_bg">#F6F5EE</color>
+    <color name="ketemu_surface">#FFFFFF</color>
+    <color name="ketemu_surface_variant">#EDEFF6</color>
+    <color name="ketemu_on_surface">#1A1D2B</color>
+    <color name="ketemu_on_surface_variant">#535A70</color>
+    <color name="ketemu_outline">#7F88A6</color>
+    <color name="ketemu_outline_variant">#DDE1EE</color>
+
+    <color name="ketemu_white">#FFFFFF</color>
+</resources>

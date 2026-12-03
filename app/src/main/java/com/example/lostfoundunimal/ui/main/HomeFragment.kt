@@ -1,6 +1,5 @@
 package com.example.lostfoundunimal.ui.main
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,13 +8,16 @@ import androidx.appcompat.widget.SearchView
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import com.example.lostfoundunimal.R
+import com.example.lostfoundunimal.data.repository.UserRepository
 import com.example.lostfoundunimal.databinding.FragmentHomeBinding
 import com.example.lostfoundunimal.model.Kategori
 import com.example.lostfoundunimal.model.Tipe
 import com.example.lostfoundunimal.ui.detail.DetailActivity
-import com.example.lostfoundunimal.ui.form.FormActivity
+import com.example.lostfoundunimal.ui.util.applyInsetsPadding
+import com.example.lostfoundunimal.ui.util.initials
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 
 class HomeFragment : Fragment() {
@@ -25,6 +27,9 @@ class HomeFragment : Fragment() {
     private val vm: FeedViewModel by activityViewModels()
     private lateinit var adapter: ItemAdapter
 
+    private lateinit var segments: Map<MaterialButton, String?>
+    private val kategoriChips = mutableListOf<Chip>()
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
@@ -33,21 +38,31 @@ class HomeFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        binding.header.applyInsetsPadding(top = true)
+
+        // Dua laporan teratas tampil sebagai kartu grid (1 kolom), sisanya baris penuh (2 kolom).
         adapter = ItemAdapter { item ->
             startActivity(DetailActivity.intent(requireContext(), item.id))
         }
-        binding.rvItems.layoutManager = LinearLayoutManager(requireContext())
+        val layoutManager = GridLayoutManager(requireContext(), 2)
+        layoutManager.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+            override fun getSpanSize(position: Int): Int =
+                if (adapter.currentList.getOrNull(position)?.featured == true) 1 else 2
+        }
+        binding.rvItems.layoutManager = layoutManager
         binding.rvItems.adapter = adapter
 
         setupSearch()
-        setupTipeChips()
+        setupSegments()
         setupKategoriChips()
 
-        binding.fabLapor.setOnClickListener {
-            startActivity(Intent(requireContext(), FormActivity::class.java))
+        binding.btnResetFilter.setOnClickListener {
+            vm.reset()
+            syncFiltersFromViewModel()
         }
         binding.btnRetry.setOnClickListener { vm.start() }
 
+        loadAvatar()
         vm.state.observe(viewLifecycleOwner) { render(it) }
     }
 
@@ -62,28 +77,30 @@ class HomeFragment : Fragment() {
         })
     }
 
-    private fun setupTipeChips() {
-        binding.chipGroupTipe.check(
-            when (vm.tipe) {
-                Tipe.HILANG -> R.id.chipHilang
-                Tipe.DITEMUKAN -> R.id.chipDitemukan
-                else -> R.id.chipSemua
-            }
+    // Kontrol segmen Semua / Hilang / Ditemukan (satu terpilih = kuning).
+    private fun setupSegments() {
+        segments = mapOf(
+            binding.btnSemua to null,
+            binding.btnHilang to Tipe.HILANG,
+            binding.btnDitemukan to Tipe.DITEMUKAN
         )
-        binding.chipGroupTipe.setOnCheckedStateChangeListener { _, ids ->
-            vm.setTipe(
-                when (ids.firstOrNull()) {
-                    R.id.chipHilang -> Tipe.HILANG
-                    R.id.chipDitemukan -> Tipe.DITEMUKAN
-                    else -> null
-                }
-            )
+        segments.forEach { (button, tipe) ->
+            button.setOnClickListener {
+                markSegment(tipe)
+                vm.setTipe(tipe)
+            }
         }
+        markSegment(vm.tipe)
+    }
+
+    private fun markSegment(selected: String?) {
+        segments.forEach { (button, tipe) -> button.isChecked = tipe == selected }
     }
 
     private fun setupKategoriChips() {
         val group = binding.chipGroupKategori
         group.removeAllViews()
+        kategoriChips.clear()
 
         fun addChip(label: String, value: String?) {
             val chip = layoutInflater.inflate(R.layout.item_chip_filter, group, false) as Chip
@@ -92,14 +109,28 @@ class HomeFragment : Fragment() {
             chip.tag = value
             chip.isChecked = vm.kategori == value
             group.addView(chip)
+            kategoriChips.add(chip)
         }
 
-        addChip(getString(R.string.filter_semua_kategori), null)
+        addChip(getString(R.string.filter_semua), null)
         Kategori.semua.forEach { addChip(it, it) }
 
         group.setOnCheckedStateChangeListener { g, ids ->
             val chip = ids.firstOrNull()?.let { g.findViewById<Chip>(it) }
             vm.setKategori(chip?.tag as? String)
+        }
+    }
+
+    private fun syncFiltersFromViewModel() {
+        binding.searchView.setQuery(vm.query, false)
+        markSegment(vm.tipe)
+        kategoriChips.firstOrNull { it.tag == vm.kategori }?.let { binding.chipGroupKategori.check(it.id) }
+    }
+
+    private fun loadAvatar() {
+        UserRepository().getProfile { result ->
+            val b = _binding ?: return@getProfile  // fragment sudah ditutup
+            result.onSuccess { b.tvAvatar.text = initials(it.nama) }
         }
     }
 
@@ -111,9 +142,18 @@ class HomeFragment : Fragment() {
         binding.btnRetry.isVisible = state is FeedState.Error
 
         when (state) {
-            is FeedState.Data -> adapter.submitList(state.items)
-            is FeedState.Empty -> binding.tvState.setText(R.string.state_empty)
-            is FeedState.NoResult -> binding.tvState.setText(R.string.state_no_result)
+            is FeedState.Data -> {
+                adapter.submitItems(state.items, if (state.items.size >= 2) 2 else 0)
+                binding.tvCount.text = getString(R.string.count_barang, state.items.size)
+            }
+            is FeedState.Empty -> {
+                binding.tvState.setText(R.string.state_empty)
+                binding.tvCount.text = getString(R.string.count_barang, 0)
+            }
+            is FeedState.NoResult -> {
+                binding.tvState.setText(R.string.state_no_result)
+                binding.tvCount.text = getString(R.string.count_barang, 0)
+            }
             is FeedState.Error -> binding.tvState.setText(R.string.state_error)
             else -> Unit
         }

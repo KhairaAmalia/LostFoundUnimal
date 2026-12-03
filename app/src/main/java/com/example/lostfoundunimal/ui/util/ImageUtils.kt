@@ -14,9 +14,9 @@ import kotlin.math.roundToInt
 
 // Foto dikecilkan (sisi terpanjang 480 px, JPEG kualitas 70 = sekitar 30-60 KB) lalu disimpan sebagai Base64.
 object ImageUtils {
-    private const val MAX_SIDE = 480
-    private const val JPEG_QUALITY = 70
-    private val cache = LruCache<String, Bitmap>(40)
+    private const val MAX_SIDE = 900
+    private const val JPEG_QUALITY = 80
+    private val cache = LruCache<String, Bitmap>(16)
 
     fun bitmapFromUri(context: Context, uri: Uri): Bitmap? {
         return try {

@@ -3,12 +3,14 @@ package com.example.lostfoundunimal.ui.auth
 import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
-import android.view.View
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import com.example.lostfoundunimal.R
 import com.example.lostfoundunimal.databinding.ActivityRegisterBinding
 import com.example.lostfoundunimal.ui.main.MainActivity
+import com.example.lostfoundunimal.ui.util.applyInsetsPadding
+import com.example.lostfoundunimal.ui.util.setupEdgeToEdge
 import com.google.android.material.snackbar.Snackbar
 
 class RegisterActivity : AppCompatActivity() {
@@ -16,16 +18,21 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegisterBinding
     private val vm: AuthViewModel by viewModels()
 
-    // Nomor HP Indonesia: 08xx..., 628xx..., atau +628xx... (total 10-13 digit)
+    // Nomor HP Indonesia: 08xx..., 628xx..., atau +628xx...
     private val phoneRegex = Regex("^(\\+62|62|0)8[0-9]{8,11}$")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setupEdgeToEdge(darkHeader = true)
+
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.header.applyInsetsPadding(top = true)
+        binding.footer.applyInsetsPadding(bottom = true)
 
-        binding.btnRegister.setOnClickListener { attemptRegister() }
+        binding.btnBack.setOnClickListener { finish() }
         binding.tvLogin.setOnClickListener { finish() }
+        binding.btnRegister.setOnClickListener { attemptRegister() }
 
         vm.state.observe(this) { render(it) }
     }
@@ -33,14 +40,11 @@ class RegisterActivity : AppCompatActivity() {
     private fun attemptRegister() {
         val nama = binding.etNama.text.toString().trim()
         val email = binding.etEmail.text.toString().trim()
-        val noHp = binding.etNoHp.text.toString().trim()
+        val noHp = binding.etNoHp.text.toString().replace(" ", "").trim()
         val password = binding.etPassword.text.toString()
-        val confirm = binding.etConfirmPassword.text.toString()
 
-        listOf(
-            binding.tilNama, binding.tilEmail, binding.tilNoHp,
-            binding.tilPassword, binding.tilConfirmPassword
-        ).forEach { it.error = null }
+        listOf(binding.tilNama, binding.tilEmail, binding.tilNoHp, binding.tilPassword)
+            .forEach { it.error = null }
 
         var valid = true
         if (nama.isEmpty()) {
@@ -56,11 +60,9 @@ class RegisterActivity : AppCompatActivity() {
         } else if (!phoneRegex.matches(noHp)) {
             binding.tilNoHp.error = getString(R.string.error_phone_invalid); valid = false
         }
-        if (password.length < 6) {
-            binding.tilPassword.error = getString(R.string.error_password_short); valid = false
-        }
-        if (confirm != password) {
-            binding.tilConfirmPassword.error = getString(R.string.error_password_mismatch); valid = false
+        // Sesuai desain: minimal 8 karakter, kombinasi huruf dan angka.
+        if (password.length < 8 || password.none { it.isLetter() } || password.none { it.isDigit() }) {
+            binding.tilPassword.error = getString(R.string.error_password_rule); valid = false
         }
 
         if (valid) vm.register(nama, email, noHp, password)
@@ -68,7 +70,7 @@ class RegisterActivity : AppCompatActivity() {
 
     private fun render(state: UiState) {
         val loading = state is UiState.Loading
-        binding.progress.visibility = if (loading) View.VISIBLE else View.GONE
+        binding.progress.isVisible = loading
         binding.btnRegister.isEnabled = !loading
 
         when (state) {

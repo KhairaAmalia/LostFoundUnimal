@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Tema terang saja (sesuai desain Figma). Pasang di Manifest: android:theme="@style/Theme.Ketemu" -->
+    <style name="Theme.Ketemu" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/ketemu_navy</item>
+        <item name="colorOnPrimary">@color/ketemu_white</item>
+        <item name="colorPrimaryContainer">@color/ketemu_yellow</item>
+        <item name="colorOnPrimaryContainer">@color/ketemu_navy</item>
+
+        <item name="colorSecondary">@color/ketemu_navy</item>
+        <item name="colorOnSecondary">@color/ketemu_white</item>
+        <item name="colorSecondaryContainer">@color/ketemu_navy_container</item>
+        <item name="colorOnSecondaryContainer">@color/ketemu_navy</item>
+
+        <item name="colorTertiary">@color/ketemu_crimson</item>
+        <item name="colorOnTertiary">@color/ketemu_white</item>
+        <item name="colorTertiaryContainer">@color/ketemu_crimson_container</item>
+        <item name="colorOnTertiaryContainer">@color/ketemu_on_crimson_container</item>
+
+        <item name="colorError">@color/ketemu_crimson</item>
+        <item name="colorOnError">@color/ketemu_white</item>
+        <item name="colorErrorContainer">@color/ketemu_crimson_container</item>
+        <item name="colorOnErrorContainer">@color/ketemu_on_crimson_container</item>
+
+        <item name="android:colorBackground">@color/ketemu_bg</item>
+        <item name="colorOnBackground">@color/ketemu_on_surface</item>
+        <item name="colorSurface">@color/ketemu_surface</item>
+        <item name="colorOnSurface">@color/ketemu_on_surface</item>
+        <item name="colorSurfaceVariant">@color/ketemu_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/ketemu_on_surface_variant</item>
+        <item name="colorOutline">@color/ketemu_outline</item>
+        <item name="colorOutlineVariant">@color/ketemu_outline_variant</item>
+
+        <!-- Edge-to-edge: bilah sistem transparan, header navy tampil sampai atas layar -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Ketemu.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Ketemu.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Ketemu.Large</item>
+
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Ketemu.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Ketemu.HeadlineSmall</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Ketemu.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Ketemu.TitleSmall</item>
+    </style>
+
+    <!-- Bentuk -->
+    <style name="ShapeAppearance.Ketemu.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+    <style name="ShapeAppearance.Ketemu.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="ShapeAppearance.Ketemu.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+    <style name="ShapeAppearance.Ketemu.Button" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
+
+    <!-- Tipografi: tebal untuk judul -->
+    <style name="TextAppearance.Ketemu.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+    <style name="TextAppearance.Ketemu.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Ketemu.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Ketemu.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Ketemu.Overline" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Ketemu.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- Tombol -->
+    <style name="Widget.Ketemu.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Ketemu.Button</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Widget.Ketemu.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Ketemu.Button</item>
+        <item name="backgroundTint">?attr/colorPrimaryContainer</item>
+        <item name="android:textColor">?attr/colorOnPrimaryContainer</item>
+        <item name="iconTint">?attr/colorOnPrimaryContainer</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Widget.Ketemu.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Ketemu.Button</item>
+        <item name="strokeColor">?attr/colorOutline</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Widget.Ketemu.Button.Danger" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Ketemu.Button</item>
+        <item name="backgroundTint">?attr/colorError</item>
+        <item name="android:textColor">?attr/colorOnError</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Widget.Ketemu.Button.DangerOutlined" parent="Widget.Ketemu.Button.Outlined">
+        <item name="android:textColor">?attr/colorError</item>
+        <item name="iconTint">?attr/colorError</item>
+        <item name="strokeColor">?attr/colorError</item>
+    </style>
+    <style name="Widget.Ketemu.Button.Segment" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">44dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Ketemu.Button</item>
+        <item name="backgroundTint">@color/ketemu_segment_bg</item>
+        <item name="android:textColor">@color/ketemu_segment_text</item>
+        <item name="iconTint">@color/ketemu_segment_text</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Kolom input: label di atas, kotak putih -->
+    <style name="Widget.Ketemu.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/ketemu_surface</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/ketemu_field_stroke</item>
+        <item name="startIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="endIconTint">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <style name="Widget.Ketemu.TextInputLayout.Dropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxBackgroundColor">@color/ketemu_surface</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxStrokeColor">@color/ketemu_field_stroke</item>
+        <item name="startIconTint">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <!-- Chip filter kategori: terpilih = kuning -->
+    <style name="Widget.Ketemu.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/ketemu_chip_bg</item>
+        <item name="chipStrokeColor">@color/ketemu_chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/ketemu_chip_text</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipCornerRadius">20dp</item>
+    </style>
+
+    <!-- Navigasi bawah melayang -->
+    <style name="Widget.Ketemu.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="elevation">0dp</item>
+        <item name="itemIconTint">@color/ketemu_nav_item</item>
+        <item name="itemTextColor">@color/ketemu_nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Ketemu.BottomNav.Indicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="paddingBottomSystemWindowInsets">false</item>
+    </style>
+    <style name="Widget.Ketemu.BottomNav.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/ketemu_yellow</item>
+    </style>
+
+    <style name="ShapeAppearance.Ketemu.LogoTabRight" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">0dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeTopRight">22dp</item>
+        <item name="cornerSizeBottomRight">22dp</item>
+    </style>
+</resources>
