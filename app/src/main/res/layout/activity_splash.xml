@@ -219,7 +219,7 @@
         android:layout_height="wrap_content"
         android:layout_marginEnd="40dp"
         android:layout_marginBottom="-65dp"
-        app:cardBackgroundColor="@color/ketemu_surface"
+        app:cardBackgroundColor="@color/ketemu_white"
         app:cardCornerRadius="20dp"
         app:cardElevation="4dp"
         app:layout_constraintBottom_toTopOf="@id/panel"

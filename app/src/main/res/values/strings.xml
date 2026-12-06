@@ -180,4 +180,50 @@
     <string name="cd_logo_ketemu">Logo KETEMU</string>
     <string name="cd_logo_unimal">Logo Universitas Malikussaleh</string>
     <string name="cd_campus_photo">Foto kampus</string>
+    <string name="cd_filter">Filter</string>
+    <string name="btn_reset_filter">Reset</string>
+
+    <!-- Edit Profil   -->
+    <string name="profile_edit">Edit profil</string>
+    <string name="profile_edit_title">Edit profil</string>
+    <string name="profile_field_nama">Nama lengkap</string>
+    <string name="profile_field_hp">Nomor HP</string>
+    <string name="profile_save">Simpan</string>
+    <string name="profile_photo_title">Foto profil</string>
+    <string name="profile_photo_camera">Kamera</string>
+    <string name="profile_photo_gallery">Galeri</string>
+    <string name="profile_photo_remove">Hapus foto</string>
+    <string name="profile_err_nama">Nama minimal 3 karakter</string>
+    <string name="profile_err_hp">Nomor HP 10–13 digit</string>
+    <string name="profile_saved">Profil diperbarui</string>
+    <string name="profile_photo_saved">Foto profil diperbarui</string>
+    <string name="profile_failed">Gagal menyimpan, coba lagi</string>
+    <string name="profile_camera_denied">Izin kamera diperlukan untuk mengambil foto</string>
+    <string name="cd_profile_photo">Foto profil</string>
+    <string name="profile_info_title">Informasi akun</string>
+    <string name="profile_label_email">Email</string>
+    <string name="profile_label_hp">Nomor HP</string>
+
+    <string name="login_forgot">Lupa sandi?</string>
+    <string name="login_or">atau</string>
+    <string name="btn_google">Lanjutkan dengan Google</string>
+    <string name="forgot_title">Reset sandi</string>
+    <string name="forgot_message">Masukkan email akunmu. Kami akan mengirim tautan untuk membuat sandi baru.</string>
+    <string name="forgot_send">Kirim tautan</string>
+    <string name="forgot_sent">Jika email terdaftar, tautan reset sudah dikirim. Cek juga folder spam.</string>
+    <string name="forgot_failed">Gagal mengirim. Periksa koneksi lalu coba lagi.</string>
+    <string name="error_google_failed">Gagal masuk dengan Google. Coba lagi.</string>
+    <string name="profile_hp_empty">Belum diisi</string>
+
+    <string name="sort_title">Urutkan</string>
+    <string name="sort_newest">Terbaru dulu</string>
+    <string name="sort_oldest">Terlama dulu</string>
+    <string name="cd_sort">Urutkan laporan</string>
+    <string name="cd_view_list">Ganti ke tampilan daftar</string>
+    <string name="cd_view_grid">Ganti ke tampilan kartu</string>
+
+    <string name="theme_label">Tema aplikasi</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="theme_system">Ikuti sistem</string>
 </resources>

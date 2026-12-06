@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Hero: foto kampus + logo kiri + tagline kanan atas -->
+        <!-- foto kampus + logo kiri + tagline kanan atas -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="300dp">
@@ -48,7 +48,7 @@
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
-                    app:cardBackgroundColor="@color/ketemu_surface"
+                    app:cardBackgroundColor="@color/ketemu_white"
                     app:cardCornerRadius="28dp"
                     app:cardElevation="4dp">
 
@@ -187,6 +187,22 @@
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <TextView
+                android:id="@+id/tvForgot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="44dp"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:text="@string/login_forgot"
+                android:textColor="?attr/colorPrimary"
+                android:textStyle="bold" />
+
             <!-- Banner error (muncul saat login gagal) -->
             <LinearLayout
                 android:id="@+id/bannerError"
@@ -234,6 +250,47 @@
                 android:text="@string/btn_login"
                 app:icon="@drawable/ic_arrow_forward"
                 app:iconGravity="end" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="?attr/colorOutlineVariant" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:text="@string/login_or"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="?attr/colorOutlineVariant" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGoogle"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:text="@string/btn_google"
+                android:textColor="@color/ketemu_accent"
+                app:icon="@drawable/ic_google"
+                app:iconGravity="textStart"
+                app:iconSize="22dp"
+                app:iconTint="@null" />
 
             <LinearLayout
                 android:id="@+id/tvRegister"
