@@ -18,31 +18,30 @@ object ImageUtils {
     private const val JPEG_QUALITY = 80
     private val cache = LruCache<String, Bitmap>(16)
 
-    fun bitmapFromUri(context: Context, uri: Uri): Bitmap? {
+    fun bitmapFromUri(context: Context, uri: Uri, maxSide: Int = MAX_SIDE): Bitmap? {
         return try {
             val resolver = context.contentResolver
-
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
 
             var sample = 1
-            while (max(bounds.outWidth, bounds.outHeight) / sample > MAX_SIDE * 2) sample *= 2
+            while (max(bounds.outWidth, bounds.outHeight) / sample > maxSide * 2) sample *= 2
 
             val opts = BitmapFactory.Options().apply { inSampleSize = sample }
             val raw = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
                 ?: return null
             val rotation = resolver.openInputStream(uri)?.use { exifRotation(it) } ?: 0
 
-            scaleDown(rotate(raw, rotation))
+            scaleDown(rotate(raw, rotation), maxSide)
         } catch (e: Exception) {
             null
         }
     }
 
-    fun scaleDown(bmp: Bitmap): Bitmap {
+    fun scaleDown(bmp: Bitmap, maxSide: Int = MAX_SIDE): Bitmap {
         val longest = max(bmp.width, bmp.height)
-        if (longest <= MAX_SIDE) return bmp
-        val scale = MAX_SIDE.toFloat() / longest
+        if (longest <= maxSide) return bmp
+        val scale = maxSide.toFloat() / longest
         return Bitmap.createScaledBitmap(
             bmp,
             (bmp.width * scale).roundToInt(),

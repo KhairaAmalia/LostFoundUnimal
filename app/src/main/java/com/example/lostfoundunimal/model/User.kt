@@ -9,5 +9,6 @@ data class User(
     val email: String = "",
     val noHp: String = "",
     val role: String = "mahasiswa",
+    val foto: String = "",          // Base64 JPEG, kosong = belum ada foto
     val createdAt: Timestamp = Timestamp.now()
 )
