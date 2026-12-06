@@ -12,7 +12,20 @@
           "package_name": "com.example.lostfoundunimal"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "637265016053-vrbq4imqe1cor2jr575jfh59tb4fhreo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.lostfoundunimal",
+            "certificate_hash": "7cb37af30b239954610568cb88ebceb2e815b8ef"
+          }
+        },
+        {
+          "client_id": "637265016053-dslbptu8fm9te1eh67qusnu0lhs5vmdg.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDGJr8H8ZKDLyvql0FwtPPQeSDwgsI6t3s"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "637265016053-dslbptu8fm9te1eh67qusnu0lhs5vmdg.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
