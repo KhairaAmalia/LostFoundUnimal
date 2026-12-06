@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Tema terang saja (sesuai desain Figma). Pasang di Manifest: android:theme="@style/Theme.Ketemu" -->
-    <style name="Theme.Ketemu" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/ketemu_navy</item>
-        <item name="colorOnPrimary">@color/ketemu_white</item>
+    <!-- Pasang di Manifest: android:theme="@style/Theme.Ketemu" -->
+    <style name="Theme.Ketemu" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:textColorPrimary">@color/ketemu_on_surface</item>
+        <item name="android:textColorSecondary">@color/ketemu_on_surface_variant</item>
+        <item name="colorPrimary">@color/ketemu_primary</item>
+        <item name="colorOnPrimary">@color/ketemu_on_primary</item>
         <item name="colorPrimaryContainer">@color/ketemu_yellow</item>
         <item name="colorOnPrimaryContainer">@color/ketemu_navy</item>
 
-        <item name="colorSecondary">@color/ketemu_navy</item>
-        <item name="colorOnSecondary">@color/ketemu_white</item>
+        <item name="colorSecondary">@color/ketemu_primary</item>
+        <item name="colorOnSecondary">@color/ketemu_on_primary</item>
         <item name="colorSecondaryContainer">@color/ketemu_navy_container</item>
-        <item name="colorOnSecondaryContainer">@color/ketemu_navy</item>
+        <item name="colorOnSecondaryContainer">@color/ketemu_accent</item>
 
         <item name="colorTertiary">@color/ketemu_crimson</item>
         <item name="colorOnTertiary">@color/ketemu_white</item>
@@ -67,16 +69,20 @@
     <!-- Tipografi: tebal untuk judul -->
     <style name="TextAppearance.Ketemu.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
         <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="android:letterSpacing">-0.01</item>
     </style>
     <style name="TextAppearance.Ketemu.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
         <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
     <style name="TextAppearance.Ketemu.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
         <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
     <style name="TextAppearance.Ketemu.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
         <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
     <style name="TextAppearance.Ketemu.Overline" parent="TextAppearance.Material3.LabelSmall">
         <item name="android:textAllCaps">true</item>
@@ -191,5 +197,10 @@
         <item name="cornerSizeBottomLeft">0dp</item>
         <item name="cornerSizeTopRight">22dp</item>
         <item name="cornerSizeBottomRight">22dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Ketemu.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
     </style>
 </resources>

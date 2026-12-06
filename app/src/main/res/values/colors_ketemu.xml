@@ -22,4 +22,9 @@
     <color name="ketemu_outline_variant">#DDE1EE</color>
 
     <color name="ketemu_white">#FFFFFF</color>
+
+    <!--  Mode Gelap-->
+    <color name="ketemu_primary">#283A6E</color>
+    <color name="ketemu_on_primary">#FFFFFF</color>
+    <color name="ketemu_accent">#283A6E</color>
 </resources>
