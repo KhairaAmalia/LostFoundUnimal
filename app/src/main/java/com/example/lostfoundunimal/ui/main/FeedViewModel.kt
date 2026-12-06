@@ -35,6 +35,8 @@ class FeedViewModel(
         private set
     var kategori: String? = null
         private set
+    var newestFirst = true
+        private set
 
     private var loaded = false
     private var registration: ListenerRegistration? = null
@@ -83,6 +85,11 @@ class FeedViewModel(
         if (loaded) publish()
     }
 
+    fun setNewestFirst(value: Boolean) {
+        newestFirst = value
+        if (loaded) publish()
+    }
+
     // Tombol filter di kolom pencarian: kembalikan semua pencarian dan filter ke awal.
     fun reset() {
         query = ""
@@ -107,7 +114,9 @@ class FeedViewModel(
                             item.deskripsi.lowercase().contains(q) ||
                             item.lokasi.lowercase().contains(q))
         }
-        _state.value = if (filtered.isEmpty()) FeedState.NoResult else FeedState.Data(filtered)
+        val sorted = if (newestFirst) filtered.sortedByDescending { it.tanggal }
+        else filtered.sortedBy { it.tanggal }
+        _state.value = if (sorted.isEmpty()) FeedState.NoResult else FeedState.Data(sorted)
     }
 
     override fun onCleared() {

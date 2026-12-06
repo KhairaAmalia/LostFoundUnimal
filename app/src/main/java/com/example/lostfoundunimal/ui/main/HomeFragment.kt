@@ -19,6 +19,9 @@ import com.example.lostfoundunimal.ui.util.applyInsetsPadding
 import com.example.lostfoundunimal.ui.util.initials
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
+import com.example.lostfoundunimal.ui.util.bindAvatar
+import android.content.Context
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class HomeFragment : Fragment() {
 
@@ -29,6 +32,10 @@ class HomeFragment : Fragment() {
 
     private lateinit var segments: Map<MaterialButton, String?>
     private val kategoriChips = mutableListOf<Chip>()
+    private var cardMode = true
+    private val prefs by lazy {
+        requireContext().getSharedPreferences("ketemu_prefs", Context.MODE_PRIVATE)
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -56,6 +63,17 @@ class HomeFragment : Fragment() {
         setupSegments()
         setupKategoriChips()
 
+        // Panel filter terbuka otomatis kalau ada filter aktif (mis. setelah kembali dari detail).
+        binding.filterPanel.isVisible = vm.tipe != null || vm.kategori != null
+        binding.btnFilter.setOnClickListener {
+            binding.filterPanel.isVisible = !binding.filterPanel.isVisible
+        }
+
+        cardMode = prefs.getBoolean(KEY_CARD, true)
+        updateViewModeIcon()
+        binding.btnViewMode.setOnClickListener { applyViewMode(!cardMode) }
+        binding.btnSort.setOnClickListener { showSortDialog() }
+
         binding.btnResetFilter.setOnClickListener {
             vm.reset()
             syncFiltersFromViewModel()
@@ -67,6 +85,12 @@ class HomeFragment : Fragment() {
     }
 
     private fun setupSearch() {
+        val edit = binding.searchView.findViewById<android.widget.EditText>(
+            androidx.appcompat.R.id.search_src_text
+        )
+        edit.setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.ketemu_on_surface))
+        edit.setHintTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.ketemu_on_surface_variant))
+
         binding.searchView.setQuery(vm.query, false)
         binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean = false
@@ -121,6 +145,35 @@ class HomeFragment : Fragment() {
         }
     }
 
+    private fun updateViewModeIcon() {
+        // Ikon menunjukkan mode yang akan dipilih berikutnya.
+        binding.btnViewMode.setImageResource(
+            if (cardMode) R.drawable.ic_view_list else R.drawable.ic_view_grid
+        )
+        binding.btnViewMode.contentDescription = getString(
+            if (cardMode) R.string.cd_view_list else R.string.cd_view_grid
+        )
+    }
+
+    private fun applyViewMode(card: Boolean) {
+        cardMode = card
+        prefs.edit().putBoolean(KEY_CARD, card).apply()
+        updateViewModeIcon()
+        binding.rvItems.adapter = adapter       // paksa RecyclerView membuat ulang semua tampilan
+        vm.state.value?.let { render(it) }
+    }
+
+    private fun showSortDialog() {
+        val options = arrayOf(getString(R.string.sort_newest), getString(R.string.sort_oldest))
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.sort_title)
+            .setSingleChoiceItems(options, if (vm.newestFirst) 0 else 1) { dialog, which ->
+                vm.setNewestFirst(which == 0)
+                dialog.dismiss()
+            }
+            .show()
+    }
+
     private fun syncFiltersFromViewModel() {
         binding.searchView.setQuery(vm.query, false)
         markSegment(vm.tipe)
@@ -130,7 +183,7 @@ class HomeFragment : Fragment() {
     private fun loadAvatar() {
         UserRepository().getProfile { result ->
             val b = _binding ?: return@getProfile  // fragment sudah ditutup
-            result.onSuccess { b.tvAvatar.text = initials(it.nama) }
+            result.onSuccess { bindAvatar(b.ivAvatar, b.tvAvatar, it) }
         }
     }
 
@@ -143,7 +196,7 @@ class HomeFragment : Fragment() {
 
         when (state) {
             is FeedState.Data -> {
-                adapter.submitItems(state.items, if (state.items.size >= 2) 2 else 0)
+                adapter.submitItems(state.items, if (cardMode) state.items.size else 0)
                 binding.tvCount.text = getString(R.string.count_barang, state.items.size)
             }
             is FeedState.Empty -> {
@@ -157,6 +210,9 @@ class HomeFragment : Fragment() {
             is FeedState.Error -> binding.tvState.setText(R.string.state_error)
             else -> Unit
         }
+    }
+    companion object {
+        private const val KEY_CARD = "view_card"
     }
 
     override fun onDestroyView() {

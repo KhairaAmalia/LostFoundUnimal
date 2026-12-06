@@ -17,6 +17,8 @@ import com.example.lostfoundunimal.model.Item
 import com.example.lostfoundunimal.model.Status
 import com.example.lostfoundunimal.model.Tipe
 import com.example.lostfoundunimal.ui.util.ImageUtils
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 // featured = tampil sebagai kartu grid (dua laporan teratas di Beranda), selain itu sebagai baris daftar.
 data class FeedRow(val item: Item, val featured: Boolean = false)
@@ -57,6 +59,7 @@ class ItemAdapter(
         val ctx = b.root.context
         b.tvNama.text = item.nama
         b.tvLokasi.text = item.lokasi
+        b.tvTanggal.text = tanggal(item)
         b.tvTag.text = tipeLabel(ctx, item)
         ViewCompat.setBackgroundTintList(b.tvTag, ColorStateList.valueOf(tagColor(ctx, item)))
         showPhoto(b.ivFoto, item)
@@ -67,6 +70,7 @@ class ItemAdapter(
         b.tvOverline.text = overline(ctx, item)
         b.tvNama.text = item.nama
         b.tvLokasi.text = item.lokasi
+        b.tvTanggal.text = tanggal(item)
         showPhoto(b.ivFoto, item)
     }
 
@@ -106,5 +110,8 @@ class ItemAdapter(
             )
             return ctx.getString(R.string.row_overline, tipeLabel(ctx, item), status)
         }
+        private val dateFmt by lazy { SimpleDateFormat("d MMM yyyy", Locale.forLanguageTag("id-ID")) }
+
+        fun tanggal(item: Item): String = dateFmt.format(item.tanggal.toDate())
     }
 }
